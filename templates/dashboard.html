@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Vaancast{% endblock %}
+{% block head %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>{% endblock %}
+{% block content %}
+<section class="page-heading shell"><div><p class="eyebrow">Explore the record</p><h1>City <em>dashboard</em></h1><p>Historical observations and carefully bounded next-day category estimates.</p></div><span class="historical-chip large-chip">HISTORICAL · NOT LIVE</span></section>
+<section class="dashboard-layout shell">
+  <aside class="filter-panel glass-card" aria-label="Dashboard filters">
+    <span class="mini-label">YOUR VIEW</span><h2>Choose a city</h2>
+    <label for="city-select">City</label>
+    <select id="city-select" {% if not cities %}disabled{% endif %}>{% for city in cities %}<option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>{% else %}<option>No dataset loaded</option>{% endfor %}</select>
+    <div class="filter-rule"></div>
+    <div class="filter-note"><span class="note-icon" aria-hidden="true">i</span><p>Charts show values recorded in the source dataset. Missing values stay missing.</p></div>
+    <div class="data-status {% if data_available %}is-ready{% endif %}"><span class="status-pulse"></span>{% if data_available %}Historical dataset detected{% else %}Historical dataset not installed{% endif %}</div>
+    <div class="filter-foot"><span>TIMEFRAME</span><strong>As supplied in the source</strong></div>
+  </aside>
+  <div class="dashboard-main">
+    <div id="data-empty" class="empty-banner" {% if data_available %}hidden{% endif %}><span aria-hidden="true">◌</span><div><strong>No historical dataset detected yet</strong><p>Place the genuine Kaggle city_day.csv file in <code>data/</code> and restart the app. No demo observations are substituted.</p></div></div>
+    <section class="panel chart-panel"><div class="panel-heading"><div><span class="mini-label">DAILY AIR QUALITY INDEX</span><h2>A city’s recorded rhythm</h2></div><span class="chart-legend"><i></i> AQI</span></div><div class="chart-wrap"><canvas id="aqi-chart" aria-label="Historical AQI by date" role="img"></canvas><p class="chart-empty" id="aqi-empty">Chart will render from the real dataset.</p></div></section>
+    <section class="panel chart-panel pollutant-panel"><div class="panel-heading"><div><span class="mini-label">POLLUTANT OBSERVATIONS</span><h2>What’s in the record</h2></div><span class="chart-subtitle">Source units, unchanged</span></div><div class="chart-wrap short-chart"><canvas id="pollutant-chart" aria-label="Historical pollutant measurements by date" role="img"></canvas><p class="chart-empty" id="pollutant-empty">Pollutant trends appear when data is available.</p></div></section>
+    <section class="forecast-panel panel"><div class="forecast-intro"><span class="mini-label">HISTORICAL MODEL EXPLORER</span><h2>Look one day ahead.</h2><p>Select a city and a date present in the historical record. The result is a retrospective model estimate, not tomorrow’s live AQI.</p></div>
+      <form id="forecast-form" class="forecast-form" novalidate>
+        <div class="form-field"><label for="forecast-city">City</label><select id="forecast-city" name="city" required {% if not cities %}disabled{% endif %}>{% for city in cities %}<option value="{{ city }}" {% if city == selected_city %}selected{% endif %}>{{ city }}</option>{% else %}<option value="">Load data first</option>{% endfor %}</select></div>
+        <div class="form-field"><label for="forecast-date">Reference date</label><input id="forecast-date" type="date" name="date" required {% if not data_available %}disabled{% endif %}><small>Must have a next-day record.</small></div>
+        <button class="button-primary" type="submit" {% if not data_available %}disabled{% endif %}>Estimate next category <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      <article class="result-card" id="forecast-result" hidden aria-live="polite"><div class="result-main"><div><span class="mini-label">HISTORICAL ESTIMATE</span><p class="result-city" id="result-city"></p><h3 id="result-category"></h3><p class="result-date" id="result-date"></p></div><span class="result-sun" aria-hidden="true">✳</span></div><p class="health-advice" id="health-advice"></p><div class="probability-list" id="probabilities"></div><small class="result-disclaimer">Model estimate from historical records. Not live, not a medical diagnosis.</small></article>
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>{% endblock %}

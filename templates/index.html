@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Vaancast — Tomorrow, in clearer view{% endblock %}
+{% block content %}
+<section class="hero shell">
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> A clearer view of the air ahead</p>
+    <h1>Tomorrow,<br>in <em>clearer</em> view.</h1>
+    <p class="hero-description">Explore next-day air-quality category forecasts for Indian cities, grounded in historical observations—not guesswork.</p>
+    <form class="city-search" action="{{ url_for('dashboard') }}" method="get">
+      <label class="sr-only" for="city-search">Search a city</label>
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="city-search" name="city" list="city-options" placeholder="Search an Indian city" autocomplete="off">
+      <datalist id="city-options">{% for city in cities %}<option value="{{ city }}">{% endfor %}</datalist>
+      <button type="submit" aria-label="Explore city">Explore <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="hero-note"><span class="status-pulse"></span> Historical data only <span class="note-divider">·</span> Not a live forecast</div>
+  </div>
+  <div class="hero-visual reveal delay-1" aria-label="Decorative atmospheric illustration and historical city spotlight">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="sun-orb"><span></span></div>
+    <div class="air-ribbon ribbon-one"></div><div class="air-ribbon ribbon-two"></div><div class="air-ribbon ribbon-three"></div>
+    <article class="spotlight glass-card">
+      <div class="card-topline"><div><span class="mini-label">CITY SPOTLIGHT</span><h2>{% if spotlight %}{{ spotlight.city }}{% else %}Awaiting data{% endif %}</h2></div><span class="historical-chip">HISTORICAL</span></div>
+      {% if spotlight %}
+      <div class="spotlight-reading"><div class="aqi-ring {{ spotlight.category_class }}" style="--gauge-value:{{ spotlight.gauge_degrees }}deg"><div><strong>{{ spotlight.aqi }}</strong><small>AQI</small></div></div><div class="reading-copy"><span class="category-pill {{ spotlight.category_class }}">{{ spotlight.bucket or 'Uncategorized' }}</span><p>Latest recorded reading</p><small>{{ spotlight.date }}</small></div></div>
+      <div class="spotlight-foot"><span>Category from source data</span><span class="sun-mark" aria-hidden="true">✳</span></div>
+      {% else %}
+      <div class="empty-spotlight"><span class="empty-glyph" aria-hidden="true">◌</span><p>City readings appear here<br>when the real dataset is added.</p><span>No sample values are shown.</span></div>
+      {% endif %}
+    </article>
+    <div class="float-tag tag-top"><span class="tag-dot teal"></span> Patterns, not promises</div>
+    <div class="float-tag tag-bottom"><span class="tag-spark">✦</span> Tomorrow starts with today</div>
+  </div>
+</section>
+<section class="stats-strip shell" aria-label="Dataset summary">
+  <div class="stats-intro"><span class="mini-label">THE DATA, AS IT IS</span><p>Measured history.<br><strong>No invented numbers.</strong></p></div>
+  <div class="stat-item"><strong>{{ '{:,}'.format(summary.rows) if summary.available else '—' }}</strong><span>city-day records</span></div>
+  <div class="stat-item"><strong>{{ summary.cities if summary.available else '—' }}</strong><span>cities represented</span></div>
+  <div class="stat-item stat-range"><strong>{{ summary.date_min if summary.available else '—' }}</strong><span>first observed date</span></div>
+  <div class="stat-item stat-range"><strong>{{ summary.date_max if summary.available else '—' }}</strong><span>latest observed date</span></div>
+</section>
+<section class="home-lower shell">
+  <div><p class="eyebrow">A small step toward planning</p><h2>Air changes.<br><em>Awareness helps.</em></h2></div>
+  <div class="lower-copy"><p>Vaancast studies how a city’s observed air-quality patterns may relate to the following day’s AQI category. It is an educational forecasting project—not a substitute for official advisories.</p><a class="text-link" href="{{ url_for('about') }}">How this works <span aria-hidden="true">↗</span></a></div>
+</section>
+{% endblock %}

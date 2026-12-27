@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: vaancast
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: AQI_DATA_PATH
+        value: data/city_day.csv
+      - key: AQI_MODEL_PATH
+        value: models/vaancast.joblib
