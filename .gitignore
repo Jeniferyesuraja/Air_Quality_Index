@@ -30,3 +30,11 @@ htmlcov/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Secrets and data
+kaggle.json
+access_token
+.kaggle/
+.env
+data/*
+!data/.gitkeep
