@@ -1,0 +1,13 @@
+# Project dependencies for data work, modelling, web app, testing, and deployment.
+# Exact deployment pins will be locked and tested during Gate 7.
+numpy>=1.26,<3
+pandas>=2.2,<4
+matplotlib>=3.8,<4
+seaborn>=0.13,<1
+scikit-learn>=1.5,<2
+joblib>=1.4,<2
+Flask>=3,<4
+pytest>=8,<9
+kaggle>=1.6,<2
+six>=1.16,<2
+gunicorn>=22,<24

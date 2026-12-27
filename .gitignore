@@ -1,0 +1,32 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.kaggle/
+
+# Data and generated model artifacts (do not commit without licence review)
+data/raw/**
+data/processed/**
+models/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+
+# Generated reports and plots
+reports/figures/**
+!reports/figures/.gitkeep
+
+# Tooling and editor files
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.DS_Store
+Thumbs.db
