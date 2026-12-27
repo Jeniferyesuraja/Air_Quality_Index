@@ -11,6 +11,9 @@
 
   const renderCharts = async () => {
     if (!citySelect.value || !window.Chart) return;
+    Chart.defaults.color='#A9BCD0';
+    Chart.defaults.borderColor='rgba(244,248,251,.1)';
+    Chart.defaults.font.family='Manrope, sans-serif';
     const response = await fetch(`/api/series?city=${encodeURIComponent(citySelect.value)}`);
     const data = await response.json();
     if (!data.available) return;
@@ -19,15 +22,15 @@
     if (aqiChart) aqiChart.destroy();
     aqiChart = new Chart(document.querySelector('#aqi-chart'), {
       type:'line',
-      data:{labels:data.dates,datasets:[{label:'AQI',data:data.aqi,borderColor:'#19C3B1',backgroundColor:'rgba(25,195,177,.12)',fill:true,tension:.28,pointRadius:0,pointHoverRadius:4,spanGaps:false}]},
-      options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},plugins:{legend:{display:false},tooltip:{callbacks:{afterLabel:(context)=>data.buckets[context.dataIndex]||'Category unavailable'}}},scales:{x:{ticks:{maxTicksLimit:7,color:'#8b9da9',font:{size:9}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#8b9da9',font:{size:9}},grid:{color:'rgba(8,26,47,.06)'}}}}
+      data:{labels:data.dates,datasets:[{label:'AQI',data:data.aqi,borderColor:'#2DD4BF',backgroundColor:'rgba(45,212,191,.14)',fill:true,tension:.28,pointRadius:0,pointHoverRadius:4,spanGaps:false}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},plugins:{legend:{display:false},tooltip:{backgroundColor:'rgba(7,20,38,.96)',titleColor:'#F4F8FB',bodyColor:'#A9BCD0',borderColor:'rgba(244,248,251,.16)',borderWidth:1,callbacks:{afterLabel:(context)=>data.buckets[context.dataIndex]||'Category unavailable'}}},scales:{x:{ticks:{maxTicksLimit:7,color:'#A9BCD0',font:{size:9}},grid:{display:false}},y:{beginAtZero:true,ticks:{color:'#A9BCD0',font:{size:9}},grid:{color:'rgba(244,248,251,.09)'}}}}
     });
     if (pollutantChart) pollutantChart.destroy();
-    const palette=['#19C3B1','#4198c9','#f0a94d','#7183c7','#db7781','#70a875'];
+    const palette=['#2DD4BF','#7DD3FC','#FFC857','#8FB7CF','#6DB5A8','#B4C7D9'];
     pollutantChart = new Chart(document.querySelector('#pollutant-chart'), {
       type:'line',
       data:{labels:data.dates,datasets:Object.entries(data.pollutants).map(([label,values],index)=>({label,data:values,borderColor:palette[index%palette.length],tension:.25,pointRadius:0,spanGaps:false}))},
-      options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},plugins:{legend:{position:'bottom',labels:{boxWidth:8,usePointStyle:true,color:'#718696',font:{size:9}}}},scales:{x:{ticks:{maxTicksLimit:6,color:'#8b9da9',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#8b9da9',font:{size:9}},grid:{color:'rgba(8,26,47,.06)'}}}}
+      options:{responsive:true,maintainAspectRatio:false,interaction:{intersect:false,mode:'index'},plugins:{legend:{position:'bottom',labels:{boxWidth:8,usePointStyle:true,color:'#A9BCD0',font:{size:9}}},tooltip:{backgroundColor:'rgba(7,20,38,.96)',titleColor:'#F4F8FB',bodyColor:'#A9BCD0',borderColor:'rgba(244,248,251,.16)',borderWidth:1}},scales:{x:{ticks:{maxTicksLimit:6,color:'#A9BCD0',font:{size:9}},grid:{display:false}},y:{ticks:{color:'#A9BCD0',font:{size:9}},grid:{color:'rgba(244,248,251,.09)'}}}}
     });
   };
 
@@ -59,7 +62,7 @@
       document.querySelector('#result-city').textContent=data.city;
       const category=document.querySelector('#result-category');
       category.textContent=data.category;
-      category.style.setProperty('--category-color',colors[data.category]||'#17334a');
+      category.style.setProperty('--category-color',colors[data.category]||'#F4F8FB');
       document.querySelector('#result-date').textContent=`For the day after ${data.reference_date} · ${data.forecast_date}`;
       document.querySelector('#health-advice').textContent=data.health_advice;
       const probabilities=document.querySelector('#probabilities');

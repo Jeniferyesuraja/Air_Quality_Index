@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081A2F">
+  <meta name="theme-color" content="#071426">
   <meta name="description" content="Vaancast explores next-day air quality categories using historical data for Indian cities.">
   <title>{% block title %}Vaancast — Tomorrow, in clearer view{% endblock %}</title>
   <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='vaancast.svg') }}">
@@ -11,13 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/night-dawn.css') }}">
   {% block head %}{% endblock %}
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="{{ url_for('home') }}" aria-label="Vaancast home">
       <img src="{{ url_for('static', filename='vaancast.svg') }}" alt="" width="42" height="42">
-      <span>Vaancast</span>
+      <span class="brand-copy"><span class="brand-name">Vaancast</span><small>Tomorrow's air, today</small></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}aria-current="page"{% endif %}>Home</a>
@@ -28,7 +29,7 @@
   </header>
   <main>{% block content %}{% endblock %}</main>
   <footer class="site-footer">
-    <a class="brand brand-small" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='vaancast.svg') }}" alt="" width="32" height="32"><span>Vaancast</span></a>
+    <a class="brand brand-small" href="{{ url_for('home') }}"><img src="{{ url_for('static', filename='vaancast.svg') }}" alt="" width="36" height="36"><span class="brand-copy"><span class="brand-name">Vaancast</span><small>Tomorrow's air, today</small></span></a>
     <p>Historical air-quality data. Not live monitoring or medical advice.</p>
     <span>Built for a clearer tomorrow.</span>
   </footer>

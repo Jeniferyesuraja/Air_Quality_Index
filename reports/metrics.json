@@ -1,0 +1,1098 @@
+{
+  "data_status": "observed",
+  "rows_before_alignment": 29531,
+  "usable_rows": 24849,
+  "feature_count": 146,
+  "feature_columns": [
+    "PM2.5",
+    "PM2.5_lag_1d",
+    "PM2.5_lag_2d",
+    "PM2.5_lag_3d",
+    "PM2.5_lag_7d",
+    "PM2.5_roll_3d_mean",
+    "PM2.5_roll_3d_std",
+    "PM2.5_roll_7d_mean",
+    "PM2.5_roll_7d_std",
+    "PM2.5_roll_14d_mean",
+    "PM2.5_roll_14d_std",
+    "PM10",
+    "PM10_lag_1d",
+    "PM10_lag_2d",
+    "PM10_lag_3d",
+    "PM10_lag_7d",
+    "PM10_roll_3d_mean",
+    "PM10_roll_3d_std",
+    "PM10_roll_7d_mean",
+    "PM10_roll_7d_std",
+    "PM10_roll_14d_mean",
+    "PM10_roll_14d_std",
+    "NO",
+    "NO_lag_1d",
+    "NO_lag_2d",
+    "NO_lag_3d",
+    "NO_lag_7d",
+    "NO_roll_3d_mean",
+    "NO_roll_3d_std",
+    "NO_roll_7d_mean",
+    "NO_roll_7d_std",
+    "NO_roll_14d_mean",
+    "NO_roll_14d_std",
+    "NO2",
+    "NO2_lag_1d",
+    "NO2_lag_2d",
+    "NO2_lag_3d",
+    "NO2_lag_7d",
+    "NO2_roll_3d_mean",
+    "NO2_roll_3d_std",
+    "NO2_roll_7d_mean",
+    "NO2_roll_7d_std",
+    "NO2_roll_14d_mean",
+    "NO2_roll_14d_std",
+    "NOx",
+    "NOx_lag_1d",
+    "NOx_lag_2d",
+    "NOx_lag_3d",
+    "NOx_lag_7d",
+    "NOx_roll_3d_mean",
+    "NOx_roll_3d_std",
+    "NOx_roll_7d_mean",
+    "NOx_roll_7d_std",
+    "NOx_roll_14d_mean",
+    "NOx_roll_14d_std",
+    "NH3",
+    "NH3_lag_1d",
+    "NH3_lag_2d",
+    "NH3_lag_3d",
+    "NH3_lag_7d",
+    "NH3_roll_3d_mean",
+    "NH3_roll_3d_std",
+    "NH3_roll_7d_mean",
+    "NH3_roll_7d_std",
+    "NH3_roll_14d_mean",
+    "NH3_roll_14d_std",
+    "CO",
+    "CO_lag_1d",
+    "CO_lag_2d",
+    "CO_lag_3d",
+    "CO_lag_7d",
+    "CO_roll_3d_mean",
+    "CO_roll_3d_std",
+    "CO_roll_7d_mean",
+    "CO_roll_7d_std",
+    "CO_roll_14d_mean",
+    "CO_roll_14d_std",
+    "SO2",
+    "SO2_lag_1d",
+    "SO2_lag_2d",
+    "SO2_lag_3d",
+    "SO2_lag_7d",
+    "SO2_roll_3d_mean",
+    "SO2_roll_3d_std",
+    "SO2_roll_7d_mean",
+    "SO2_roll_7d_std",
+    "SO2_roll_14d_mean",
+    "SO2_roll_14d_std",
+    "O3",
+    "O3_lag_1d",
+    "O3_lag_2d",
+    "O3_lag_3d",
+    "O3_lag_7d",
+    "O3_roll_3d_mean",
+    "O3_roll_3d_std",
+    "O3_roll_7d_mean",
+    "O3_roll_7d_std",
+    "O3_roll_14d_mean",
+    "O3_roll_14d_std",
+    "Benzene",
+    "Benzene_lag_1d",
+    "Benzene_lag_2d",
+    "Benzene_lag_3d",
+    "Benzene_lag_7d",
+    "Benzene_roll_3d_mean",
+    "Benzene_roll_3d_std",
+    "Benzene_roll_7d_mean",
+    "Benzene_roll_7d_std",
+    "Benzene_roll_14d_mean",
+    "Benzene_roll_14d_std",
+    "Toluene",
+    "Toluene_lag_1d",
+    "Toluene_lag_2d",
+    "Toluene_lag_3d",
+    "Toluene_lag_7d",
+    "Toluene_roll_3d_mean",
+    "Toluene_roll_3d_std",
+    "Toluene_roll_7d_mean",
+    "Toluene_roll_7d_std",
+    "Toluene_roll_14d_mean",
+    "Toluene_roll_14d_std",
+    "Xylene",
+    "Xylene_lag_1d",
+    "Xylene_lag_2d",
+    "Xylene_lag_3d",
+    "Xylene_lag_7d",
+    "Xylene_roll_3d_mean",
+    "Xylene_roll_3d_std",
+    "Xylene_roll_7d_mean",
+    "Xylene_roll_7d_std",
+    "Xylene_roll_14d_mean",
+    "Xylene_roll_14d_std",
+    "AQI",
+    "AQI_lag_1d",
+    "AQI_lag_2d",
+    "AQI_lag_3d",
+    "AQI_lag_7d",
+    "AQI_roll_3d_mean",
+    "AQI_roll_3d_std",
+    "AQI_roll_7d_mean",
+    "AQI_roll_7d_std",
+    "AQI_roll_14d_mean",
+    "AQI_roll_14d_std",
+    "month",
+    "season",
+    "City"
+  ],
+  "test_start_origin_date": "2019-05-26",
+  "train_rows": 15999,
+  "test_rows": 8832,
+  "cv": {
+    "Random Forest": {
+      "best_cv_macro_f1": 0.5674016330913565,
+      "best_parameters": {
+        "model__max_depth": null,
+        "model__n_estimators": 100
+      },
+      "candidates": [
+        {
+          "rank": 2,
+          "mean_cv_macro_f1": 0.5615716006053064,
+          "std_cv_macro_f1": 0.04833943589690037,
+          "parameters": {
+            "model__max_depth": 12,
+            "model__n_estimators": 100
+          }
+        },
+        {
+          "rank": 1,
+          "mean_cv_macro_f1": 0.5674016330913565,
+          "std_cv_macro_f1": 0.051063320779398624,
+          "parameters": {
+            "model__max_depth": null,
+            "model__n_estimators": 100
+          }
+        }
+      ]
+    },
+    "Gradient Boosting": {
+      "best_cv_macro_f1": 0.5947728510500446,
+      "best_parameters": {
+        "model__learning_rate": 0.1,
+        "model__n_estimators": 20
+      },
+      "candidates": [
+        {
+          "rank": 2,
+          "mean_cv_macro_f1": 0.5765730064443391,
+          "std_cv_macro_f1": 0.04188176693003781,
+          "parameters": {
+            "model__learning_rate": 0.05,
+            "model__n_estimators": 20
+          }
+        },
+        {
+          "rank": 1,
+          "mean_cv_macro_f1": 0.5947728510500446,
+          "std_cv_macro_f1": 0.04087008815355264,
+          "parameters": {
+            "model__learning_rate": 0.1,
+            "model__n_estimators": 20
+          }
+        }
+      ]
+    },
+    "HistGradientBoosting": {
+      "best_cv_macro_f1": 0.5651413936843488,
+      "best_parameters": {
+        "model__learning_rate": 0.05,
+        "model__max_iter": 40
+      },
+      "candidates": [
+        {
+          "rank": 1,
+          "mean_cv_macro_f1": 0.5651413936843488,
+          "std_cv_macro_f1": 0.08241201450643368,
+          "parameters": {
+            "model__learning_rate": 0.05,
+            "model__max_iter": 40
+          }
+        },
+        {
+          "rank": 2,
+          "mean_cv_macro_f1": 0.5594001201072812,
+          "std_cv_macro_f1": 0.0661804269409717,
+          "parameters": {
+            "model__learning_rate": 0.1,
+            "model__max_iter": 40
+          }
+        }
+      ]
+    }
+  },
+  "selected_model": "Gradient Boosting",
+  "selection_rule": "highest purged, date-grouped training CV macro-F1",
+  "baseline": {
+    "accuracy": 0.7367527173913043,
+    "macro_f1": 0.6920495654556934,
+    "confusion_labels": [
+      "Good",
+      "Satisfactory",
+      "Moderate",
+      "Poor",
+      "Very Poor",
+      "Severe"
+    ],
+    "confusion_matrix": [
+      [
+        643,
+        254,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        245,
+        3098,
+        469,
+        9,
+        1,
+        0
+      ],
+      [
+        6,
+        471,
+        2023,
+        204,
+        15,
+        4
+      ],
+      [
+        1,
+        3,
+        205,
+        336,
+        81,
+        8
+      ],
+      [
+        1,
+        0,
+        14,
+        86,
+        236,
+        41
+      ],
+      [
+        0,
+        1,
+        3,
+        5,
+        44,
+        171
+      ]
+    ],
+    "classification_report": {
+      "Good": {
+        "precision": 0.7176339285714286,
+        "recall": 0.6966413867822319,
+        "f1-score": 0.7069818581638263,
+        "support": 923.0
+      },
+      "Satisfactory": {
+        "precision": 0.8095113666056963,
+        "recall": 0.7976313079299691,
+        "f1-score": 0.8035274283491116,
+        "support": 3884.0
+      },
+      "Moderate": {
+        "precision": 0.7426578560939795,
+        "recall": 0.729009009009009,
+        "f1-score": 0.7357701400254592,
+        "support": 2775.0
+      },
+      "Poor": {
+        "precision": 0.525,
+        "recall": 0.5217391304347826,
+        "f1-score": 0.5233644859813084,
+        "support": 644.0
+      },
+      "Very Poor": {
+        "precision": 0.6259946949602122,
+        "recall": 0.6226912928759895,
+        "f1-score": 0.6243386243386243,
+        "support": 379.0
+      },
+      "Severe": {
+        "precision": 0.7633928571428571,
+        "recall": 0.7533039647577092,
+        "f1-score": 0.7583148558758315,
+        "support": 227.0
+      },
+      "micro avg": {
+        "precision": 0.74896408839779,
+        "recall": 0.7367527173913043,
+        "f1-score": 0.7428082191780822,
+        "support": 8832.0
+      },
+      "macro avg": {
+        "precision": 0.6973651172290288,
+        "recall": 0.6868360152982819,
+        "f1-score": 0.6920495654556934,
+        "support": 8832.0
+      },
+      "weighted avg": {
+        "precision": 0.7490982770142771,
+        "recall": 0.7367527173913043,
+        "f1-score": 0.742868598872727,
+        "support": 8832.0
+      }
+    },
+    "poor_or_worse_recall": 0.8064
+  },
+  "model_test_results": {
+    "Random Forest": {
+      "accuracy": 0.7133152173913043,
+      "macro_f1": 0.6519160379257362,
+      "confusion_labels": [
+        "Good",
+        "Satisfactory",
+        "Moderate",
+        "Poor",
+        "Very Poor",
+        "Severe"
+      ],
+      "confusion_matrix": [
+        [
+          225,
+          693,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          123,
+          3382,
+          374,
+          5,
+          0,
+          0
+        ],
+        [
+          1,
+          663,
+          1828,
+          264,
+          16,
+          3
+        ],
+        [
+          0,
+          4,
+          118,
+          417,
+          91,
+          14
+        ],
+        [
+          0,
+          1,
+          4,
+          74,
+          250,
+          50
+        ],
+        [
+          0,
+          1,
+          2,
+          6,
+          20,
+          198
+        ]
+      ],
+      "classification_report": {
+        "Good": {
+          "precision": 0.6446991404011462,
+          "recall": 0.2437703141928494,
+          "f1-score": 0.35377358490566035,
+          "support": 923.0
+        },
+        "Satisfactory": {
+          "precision": 0.7129005059021922,
+          "recall": 0.8707518022657055,
+          "f1-score": 0.7839592025961984,
+          "support": 3884.0
+        },
+        "Moderate": {
+          "precision": 0.7842127842127842,
+          "recall": 0.6587387387387388,
+          "f1-score": 0.7160203681942813,
+          "support": 2775.0
+        },
+        "Poor": {
+          "precision": 0.5443864229765013,
+          "recall": 0.6475155279503105,
+          "f1-score": 0.5914893617021276,
+          "support": 644.0
+        },
+        "Very Poor": {
+          "precision": 0.6631299734748011,
+          "recall": 0.6596306068601583,
+          "f1-score": 0.6613756613756614,
+          "support": 379.0
+        },
+        "Severe": {
+          "precision": 0.7471698113207547,
+          "recall": 0.8722466960352423,
+          "f1-score": 0.8048780487804879,
+          "support": 227.0
+        },
+        "accuracy": 0.7133152173913043,
+        "macro avg": {
+          "precision": 0.68274977304803,
+          "recall": 0.6587756143405007,
+          "f1-score": 0.6519160379257362,
+          "support": 8832.0
+        },
+        "weighted avg": {
+          "precision": 0.7146367766325268,
+          "recall": 0.7133152173913043,
+          "f1-score": 0.6988988819249782,
+          "support": 8832.0
+        }
+      },
+      "poor_or_worse_recall": 0.896
+    },
+    "Gradient Boosting": {
+      "accuracy": 0.7658514492753623,
+      "macro_f1": 0.7271565808876522,
+      "confusion_labels": [
+        "Good",
+        "Satisfactory",
+        "Moderate",
+        "Poor",
+        "Very Poor",
+        "Severe"
+      ],
+      "confusion_matrix": [
+        [
+          543,
+          370,
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          164,
+          3286,
+          433,
+          1,
+          0,
+          0
+        ],
+        [
+          3,
+          507,
+          2128,
+          127,
+          6,
+          4
+        ],
+        [
+          1,
+          2,
+          211,
+          350,
+          72,
+          8
+        ],
+        [
+          0,
+          0,
+          12,
+          65,
+          262,
+          40
+        ],
+        [
+          0,
+          1,
+          3,
+          9,
+          19,
+          195
+        ]
+      ],
+      "classification_report": {
+        "Good": {
+          "precision": 0.7637130801687764,
+          "recall": 0.5882990249187432,
+          "f1-score": 0.6646266829865362,
+          "support": 923.0
+        },
+        "Satisfactory": {
+          "precision": 0.7887662025924148,
+          "recall": 0.8460350154479918,
+          "f1-score": 0.8163975155279503,
+          "support": 3884.0
+        },
+        "Moderate": {
+          "precision": 0.7608151590990346,
+          "recall": 0.7668468468468469,
+          "f1-score": 0.7638190954773869,
+          "support": 2775.0
+        },
+        "Poor": {
+          "precision": 0.6340579710144928,
+          "recall": 0.5434782608695652,
+          "f1-score": 0.5852842809364549,
+          "support": 644.0
+        },
+        "Very Poor": {
+          "precision": 0.7298050139275766,
+          "recall": 0.6912928759894459,
+          "f1-score": 0.7100271002710027,
+          "support": 379.0
+        },
+        "Severe": {
+          "precision": 0.7894736842105263,
+          "recall": 0.8590308370044053,
+          "f1-score": 0.8227848101265823,
+          "support": 227.0
+        },
+        "accuracy": 0.7658514492753623,
+        "macro avg": {
+          "precision": 0.7444385185021369,
+          "recall": 0.7158304768461664,
+          "f1-score": 0.7271565808876522,
+          "support": 8832.0
+        },
+        "weighted avg": {
+          "precision": 0.7635730446435931,
+          "recall": 0.7658514492753623,
+          "f1-score": 0.7627640249639268,
+          "support": 8832.0
+        }
+      },
+      "poor_or_worse_recall": 0.816
+    },
+    "HistGradientBoosting": {
+      "accuracy": 0.7766077898550725,
+      "macro_f1": 0.7341802393114114,
+      "confusion_labels": [
+        "Good",
+        "Satisfactory",
+        "Moderate",
+        "Poor",
+        "Very Poor",
+        "Severe"
+      ],
+      "confusion_matrix": [
+        [
+          492,
+          429,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          100,
+          3391,
+          392,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          487,
+          2139,
+          136,
+          9,
+          2
+        ],
+        [
+          0,
+          3,
+          187,
+          372,
+          71,
+          11
+        ],
+        [
+          0,
+          0,
+          14,
+          57,
+          261,
+          47
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          17,
+          204
+        ]
+      ],
+      "classification_report": {
+        "Good": {
+          "precision": 0.8282828282828283,
+          "recall": 0.5330444203683641,
+          "f1-score": 0.6486486486486487,
+          "support": 923.0
+        },
+        "Satisfactory": {
+          "precision": 0.7865924379494317,
+          "recall": 0.8730690010298661,
+          "f1-score": 0.8275777913361806,
+          "support": 3884.0
+        },
+        "Moderate": {
+          "precision": 0.7817982456140351,
+          "recall": 0.7708108108108108,
+          "f1-score": 0.7762656505171476,
+          "support": 2775.0
+        },
+        "Poor": {
+          "precision": 0.6537785588752196,
+          "recall": 0.577639751552795,
+          "f1-score": 0.6133553173948887,
+          "support": 644.0
+        },
+        "Very Poor": {
+          "precision": 0.729050279329609,
+          "recall": 0.6886543535620053,
+          "f1-score": 0.7082767978290366,
+          "support": 379.0
+        },
+        "Severe": {
+          "precision": 0.7727272727272727,
+          "recall": 0.8986784140969163,
+          "f1-score": 0.8309572301425662,
+          "support": 227.0
+        },
+        "accuracy": 0.7766077898550725,
+        "macro avg": {
+          "precision": 0.7587049371297327,
+          "recall": 0.7236494585701263,
+          "f1-score": 0.7341802393114114,
+          "support": 8832.0
+        },
+        "weighted avg": {
+          "precision": 0.7769330559069572,
+          "recall": 0.7766077898550725,
+          "f1-score": 0.7721033793545503,
+          "support": 8832.0
+        }
+      },
+      "poor_or_worse_recall": 0.8344
+    }
+  },
+  "selected_test": {
+    "accuracy": 0.7658514492753623,
+    "macro_f1": 0.7271565808876522,
+    "confusion_labels": [
+      "Good",
+      "Satisfactory",
+      "Moderate",
+      "Poor",
+      "Very Poor",
+      "Severe"
+    ],
+    "confusion_matrix": [
+      [
+        543,
+        370,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        164,
+        3286,
+        433,
+        1,
+        0,
+        0
+      ],
+      [
+        3,
+        507,
+        2128,
+        127,
+        6,
+        4
+      ],
+      [
+        1,
+        2,
+        211,
+        350,
+        72,
+        8
+      ],
+      [
+        0,
+        0,
+        12,
+        65,
+        262,
+        40
+      ],
+      [
+        0,
+        1,
+        3,
+        9,
+        19,
+        195
+      ]
+    ],
+    "classification_report": {
+      "Good": {
+        "precision": 0.7637130801687764,
+        "recall": 0.5882990249187432,
+        "f1-score": 0.6646266829865362,
+        "support": 923.0
+      },
+      "Satisfactory": {
+        "precision": 0.7887662025924148,
+        "recall": 0.8460350154479918,
+        "f1-score": 0.8163975155279503,
+        "support": 3884.0
+      },
+      "Moderate": {
+        "precision": 0.7608151590990346,
+        "recall": 0.7668468468468469,
+        "f1-score": 0.7638190954773869,
+        "support": 2775.0
+      },
+      "Poor": {
+        "precision": 0.6340579710144928,
+        "recall": 0.5434782608695652,
+        "f1-score": 0.5852842809364549,
+        "support": 644.0
+      },
+      "Very Poor": {
+        "precision": 0.7298050139275766,
+        "recall": 0.6912928759894459,
+        "f1-score": 0.7100271002710027,
+        "support": 379.0
+      },
+      "Severe": {
+        "precision": 0.7894736842105263,
+        "recall": 0.8590308370044053,
+        "f1-score": 0.8227848101265823,
+        "support": 227.0
+      },
+      "accuracy": 0.7658514492753623,
+      "macro avg": {
+        "precision": 0.7444385185021369,
+        "recall": 0.7158304768461664,
+        "f1-score": 0.7271565808876522,
+        "support": 8832.0
+      },
+      "weighted avg": {
+        "precision": 0.7635730446435931,
+        "recall": 0.7658514492753623,
+        "f1-score": 0.7627640249639268,
+        "support": 8832.0
+      }
+    },
+    "poor_or_worse_recall": 0.816
+  },
+  "failure_criteria": {
+    "not_better_macro_f1": false,
+    "worse_poor_or_worse_recall": false
+  },
+  "errors_by_city": [
+    {
+      "City": "Ahmedabad",
+      "rows": 390,
+      "accuracy": 0.6974358974358974,
+      "macro_f1": 0.4925611604533862,
+      "errors": 118
+    },
+    {
+      "City": "Aizawl",
+      "rows": 111,
+      "accuracy": 0.8918918918918919,
+      "macro_f1": 0.28402366863905326,
+      "errors": 12
+    },
+    {
+      "City": "Amaravati",
+      "rows": 350,
+      "accuracy": 0.6428571428571429,
+      "macro_f1": 0.3202616874338742,
+      "errors": 125
+    },
+    {
+      "City": "Amritsar",
+      "rows": 392,
+      "accuracy": 0.7321428571428571,
+      "macro_f1": 0.5172779306661442,
+      "errors": 105
+    },
+    {
+      "City": "Bengaluru",
+      "rows": 402,
+      "accuracy": 0.8706467661691543,
+      "macro_f1": 0.2930156708762248,
+      "errors": 52
+    },
+    {
+      "City": "Bhopal",
+      "rows": 278,
+      "accuracy": 0.8201438848920863,
+      "macro_f1": 0.4016818307140888,
+      "errors": 50
+    },
+    {
+      "City": "Brajrajnagar",
+      "rows": 314,
+      "accuracy": 0.6815286624203821,
+      "macro_f1": 0.30599329203980363,
+      "errors": 100
+    },
+    {
+      "City": "Chandigarh",
+      "rows": 299,
+      "accuracy": 0.7090301003344481,
+      "macro_f1": 0.44526030153250046,
+      "errors": 87
+    },
+    {
+      "City": "Chennai",
+      "rows": 402,
+      "accuracy": 0.7686567164179104,
+      "macro_f1": 0.37082092107515835,
+      "errors": 93
+    },
+    {
+      "City": "Coimbatore",
+      "rows": 344,
+      "accuracy": 0.9098837209302325,
+      "macro_f1": 0.35755148741418763,
+      "errors": 31
+    },
+    {
+      "City": "Delhi",
+      "rows": 402,
+      "accuracy": 0.736318407960199,
+      "macro_f1": 0.612455291396881,
+      "errors": 106
+    },
+    {
+      "City": "Ernakulam",
+      "rows": 153,
+      "accuracy": 0.7843137254901961,
+      "macro_f1": 0.23948400527890853,
+      "errors": 33
+    },
+    {
+      "City": "Gurugram",
+      "rows": 401,
+      "accuracy": 0.7630922693266833,
+      "macro_f1": 0.6799117668492806,
+      "errors": 95
+    },
+    {
+      "City": "Guwahati",
+      "rows": 399,
+      "accuracy": 0.6215538847117794,
+      "macro_f1": 0.6143486742099994,
+      "errors": 151
+    },
+    {
+      "City": "Hyderabad",
+      "rows": 402,
+      "accuracy": 0.8805970149253731,
+      "macro_f1": 0.43597946310984365,
+      "errors": 48
+    },
+    {
+      "City": "Jaipur",
+      "rows": 402,
+      "accuracy": 0.835820895522388,
+      "macro_f1": 0.5110732179697697,
+      "errors": 66
+    },
+    {
+      "City": "Jorapokhar",
+      "rows": 325,
+      "accuracy": 0.7446153846153846,
+      "macro_f1": 0.4288901236037799,
+      "errors": 83
+    },
+    {
+      "City": "Kochi",
+      "rows": 158,
+      "accuracy": 0.8734177215189873,
+      "macro_f1": 0.29264514024787996,
+      "errors": 20
+    },
+    {
+      "City": "Kolkata",
+      "rows": 402,
+      "accuracy": 0.6965174129353234,
+      "macro_f1": 0.5939888891733442,
+      "errors": 122
+    },
+    {
+      "City": "Lucknow",
+      "rows": 402,
+      "accuracy": 0.7562189054726368,
+      "macro_f1": 0.5962492544472211,
+      "errors": 98
+    },
+    {
+      "City": "Mumbai",
+      "rows": 402,
+      "accuracy": 0.8532338308457711,
+      "macro_f1": 0.4735463812794179,
+      "errors": 59
+    },
+    {
+      "City": "Patna",
+      "rows": 396,
+      "accuracy": 0.7803030303030303,
+      "macro_f1": 0.6103128085544421,
+      "errors": 87
+    },
+    {
+      "City": "Shillong",
+      "rows": 205,
+      "accuracy": 0.7902439024390244,
+      "macro_f1": 0.3507947639083684,
+      "errors": 43
+    },
+    {
+      "City": "Talcher",
+      "rows": 335,
+      "accuracy": 0.7522388059701492,
+      "macro_f1": 0.4923254174650972,
+      "errors": 83
+    },
+    {
+      "City": "Thiruvananthapuram",
+      "rows": 388,
+      "accuracy": 0.7628865979381443,
+      "macro_f1": 0.2787073940299747,
+      "errors": 92
+    },
+    {
+      "City": "Visakhapatnam",
+      "rows": 378,
+      "accuracy": 0.7116402116402116,
+      "macro_f1": 0.410533895504559,
+      "errors": 109
+    }
+  ],
+  "errors_by_season": [
+    {
+      "season": "Monsoon",
+      "rows": 3059,
+      "accuracy": 0.7590715920235371,
+      "macro_f1": 0.6501407696171316,
+      "errors": 737
+    },
+    {
+      "season": "Post-monsoon",
+      "rows": 1320,
+      "accuracy": 0.728030303030303,
+      "macro_f1": 0.6880104658520647,
+      "errors": 359
+    },
+    {
+      "season": "Pre-monsoon",
+      "rows": 2351,
+      "accuracy": 0.8047639302424501,
+      "macro_f1": 0.6199974202759143,
+      "errors": 459
+    },
+    {
+      "season": "Winter",
+      "rows": 2102,
+      "accuracy": 0.7559467174119886,
+      "macro_f1": 0.6352884264772612,
+      "errors": 513
+    }
+  ],
+  "audit": {
+    "rows": 29531,
+    "columns": [
+      "City",
+      "Date",
+      "PM2.5",
+      "PM10",
+      "NO",
+      "NO2",
+      "NOx",
+      "NH3",
+      "CO",
+      "SO2",
+      "O3",
+      "Benzene",
+      "Toluene",
+      "Xylene",
+      "AQI",
+      "AQI_Bucket"
+    ],
+    "duplicate_city_date_rows": 0,
+    "invalid_city_or_date_rows": 0,
+    "date_min": "2015-01-01",
+    "date_max": "2020-07-01",
+    "missing_counts": {
+      "Xylene": 18109,
+      "PM10": 11140,
+      "NH3": 10328,
+      "Toluene": 8041,
+      "Benzene": 5623,
+      "AQI": 4681,
+      "AQI_Bucket": 4681,
+      "PM2.5": 4598,
+      "NOx": 4185,
+      "O3": 4022,
+      "SO2": 3854,
+      "NO2": 3585,
+      "NO": 3582,
+      "CO": 2059,
+      "Date": 0,
+      "City": 0
+    },
+    "class_counts": {
+      "Good": 1341,
+      "Moderate": 8829,
+      "Poor": 2781,
+      "Satisfactory": 8224,
+      "Severe": 1338,
+      "Very Poor": 2337,
+      "<NA>": 4681
+    },
+    "class_percentages": {
+      "Good": 4.540990823202736,
+      "Moderate": 29.89739595679117,
+      "Poor": 9.41722257966205,
+      "Satisfactory": 27.848701364667637,
+      "Severe": 4.530832007043446,
+      "Very Poor": 7.913717788087095,
+      "<NA>": 15.851139480545868
+    }
+  }
+}

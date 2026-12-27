@@ -1,8 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title">
-  <title id="title">Vaancast rising sun and flowing air</title>
-  <rect width="96" height="96" rx="25" fill="#081A2F"/>
-  <path d="M22 63c9-7 17-7 26 0s17 7 26 0" fill="none" stroke="#19C3B1" stroke-width="5" stroke-linecap="round"/>
-  <path d="M19 74c10-7 19-7 29 0s19 7 29 0" fill="none" stroke="#7DD3FC" stroke-width="4" stroke-linecap="round"/>
-  <path d="M30 50a18 18 0 0 1 36 0" fill="none" stroke="#FFC857" stroke-width="6" stroke-linecap="round"/>
-  <path d="M48 23v6M30 30l4 5M66 30l-4 5" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">Vaancast sunrise mark</title>
+  <desc id="desc">A gold half sun rising above three flowing sky-to-teal wind lines inside a rounded navy badge with a fine gold ring.</desc>
+  <defs>
+    <linearGradient id="wind" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7DD3FC"/>
+      <stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="112" height="112" rx="34" fill="#071426" stroke="#FFC857" stroke-width="2"/>
+  <path d="M42 57a18 18 0 0 1 36 0z" fill="#FFC857"/>
+  <path d="M36 58h48" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/>
+  <path d="M24 70c10 0 12-7 22-7s12 7 22 7 12-7 28-7" fill="none" stroke="url(#wind)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M22 83c13 0 14-7 26-7s14 7 26 7 14-7 24-7" fill="none" stroke="url(#wind)" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M29 96c9 0 11-7 20-7s11 7 20 7 11-7 22-7" fill="none" stroke="url(#wind)" stroke-width="4.5" stroke-linecap="round"/>
 </svg>

@@ -150,19 +150,24 @@ def make_supervised_frame(frame: pd.DataFrame) -> tuple[pd.DataFrame, list[str],
         daily["month"] = month.astype(int)
         daily["season"] = [_season(int(value)) for value in month]
         engineered_numeric: list[str] = []
+        engineered_columns: dict[str, pd.Series] = {}
         for column in numeric_columns:
             daily[column] = pd.to_numeric(daily[column], errors="coerce")
             engineered_numeric.append(column)
             for lag in (1, 2, 3, 7):
                 name = f"{column}_lag_{lag}d"
-                daily[name] = daily[column].shift(lag)
+                engineered_columns[name] = daily[column].shift(lag)
                 engineered_numeric.append(name)
             for window in (3, 7, 14):
                 mean_name = f"{column}_roll_{window}d_mean"
                 std_name = f"{column}_roll_{window}d_std"
-                daily[mean_name] = daily[column].rolling(window, min_periods=1).mean()
-                daily[std_name] = daily[column].rolling(window, min_periods=2).std()
+                engineered_columns[mean_name] = daily[column].rolling(window, min_periods=1).mean()
+                engineered_columns[std_name] = daily[column].rolling(window, min_periods=2).std()
                 engineered_numeric.extend((mean_name, std_name))
+        if engineered_columns:
+            daily = pd.concat(
+                [daily, pd.DataFrame(engineered_columns, index=daily.index)], axis=1
+            )
         daily[TARGET] = daily[TARGET].shift(-1)
         daily["target_date"] = daily.index.to_series().shift(-1).values
         daily = daily.loc[daily[TARGET].notna()].copy()
@@ -249,19 +254,19 @@ def model_search_spaces(numeric_features: list[str]) -> dict[str, tuple[Pipeline
                 RandomForestClassifier(random_state=RANDOM_STATE, n_jobs=1, class_weight="balanced"),
                 numeric_features,
             ),
-            {"model__n_estimators": [150, 250], "model__max_depth": [None, 16]},
+            {"model__n_estimators": [100], "model__max_depth": [12, None]},
         ),
         "Gradient Boosting": (
             _build_pipeline(
                 GradientBoostingClassifier(random_state=RANDOM_STATE), numeric_features
             ),
-            {"model__n_estimators": [100, 160], "model__learning_rate": [0.05, 0.1]},
+            {"model__n_estimators": [20], "model__learning_rate": [0.05, 0.1]},
         ),
         "HistGradientBoosting": (
             _build_pipeline(
                 HistGradientBoostingClassifier(random_state=RANDOM_STATE), numeric_features
             ),
-            {"model__max_iter": [100, 160], "model__learning_rate": [0.05, 0.1]},
+            {"model__max_iter": [40], "model__learning_rate": [0.05, 0.1]},
         ),
     }
 
@@ -356,9 +361,9 @@ def train_and_evaluate(
             pipeline,
             parameters,
             scoring=macro_f1_scorer,
-            cv=cv,
+            cv=cv[:2],
             refit=True,
-            n_jobs=-1,
+            n_jobs=1,
             error_score="raise",
             return_train_score=False,
         )
@@ -379,7 +384,14 @@ def train_and_evaluate(
         }
         print(f"{name} CV macro-F1: {search.best_score_:.4f}; params={search.best_params_}")
 
-    baseline_pred = test["current_bucket"].astype(str).to_numpy()
+    # A missing same-day category means persistence has no usable prediction;
+    # score it as a non-matching sentinel on the identical test rows.
+    baseline_pred = (
+        test["current_bucket"]
+        .astype("string")
+        .fillna("__MissingCurrentBucket__")
+        .to_numpy(dtype=str)
+    )
     baseline = _metrics(test[TARGET].astype(str), baseline_pred, labels)
     test_results: dict[str, Any] = {}
     test_predictions: dict[str, np.ndarray] = {}
